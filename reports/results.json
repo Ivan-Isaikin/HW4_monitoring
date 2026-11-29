@@ -1,0 +1,83 @@
+{
+  "drift": {
+    "n_columns_checked": 23,
+    "n_drifted": 4,
+    "share_drifted": 0.174,
+    "drifted_columns": [
+      "target",
+      "age",
+      "checking_status",
+      "housing"
+    ],
+    "drift_score_age": 5.0749555303276145e-06,
+    "drift_detected_age": true,
+    "drift_score_target": 0.00014780231033451052,
+    "drift_detected_target": true
+  },
+  "fairness": {
+    "baseline": {
+      "by_group": {
+        "selection_rate": {
+          "female": 0.2475247525,
+          "male": 0.1809045226
+        },
+        "accuracy": {
+          "female": 0.801980198,
+          "male": 0.8040201005
+        },
+        "recall": {
+          "female": 0.5714285714,
+          "male": 0.4727272727
+        },
+        "precision": {
+          "female": 0.8,
+          "male": 0.7222222222
+        },
+        "f1": {
+          "female": 0.6666666667,
+          "male": 0.5714285714
+        }
+      },
+      "demographic_parity_ratio": 0.7308542713567839,
+      "equalized_odds_difference": 0.09870129870129868,
+      "selection_rate_diff": 0.06662022986218219,
+      "f1_diff": 0.09523809523809523
+    },
+    "drifted": {
+      "by_group": {
+        "selection_rate": {
+          "female": 0.3211009174,
+          "male": 0.2251308901
+        },
+        "accuracy": {
+          "female": 0.7339449541,
+          "male": 0.7068062827
+        },
+        "recall": {
+          "female": 0.5535714286,
+          "male": 0.417721519
+        },
+        "precision": {
+          "female": 0.8857142857,
+          "male": 0.7674418605
+        },
+        "f1": {
+          "female": 0.6813186813,
+          "male": 0.5409836066
+        }
+      },
+      "demographic_parity_ratio": 0.7011219147344802,
+      "equalized_odds_difference": 0.13584990958408683,
+      "selection_rate_diff": 0.09597002737883667,
+      "f1_diff": 0.14033507476130425
+    }
+  },
+  "quality_drifted": {
+    "f1": 0.6009389671361502,
+    "precision": 0.8205128205128205,
+    "recall": 0.4740740740740741,
+    "roc_auc": 0.7844219977553311,
+    "base_rate": 0.45
+  },
+  "baseline_f1_train_test": 0.609271523178808
+}

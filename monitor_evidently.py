@@ -54,8 +54,8 @@ def fairness_by_sex(df: pd.DataFrame) -> dict:
     diffs = {c: (g.max() - g.min()) for c, g in by_group.items()}  # разница между группами
     return {
         "by_group": json.loads(by_group.to_json()),
-        "demographic_parity_ratio": float(demographic_parity_ratio(y, yhat, sex)),
-        "equalized_odds_difference": float(equalized_odds_difference(y, yhat, sex)),
+        "demographic_parity_ratio": float(demographic_parity_ratio(y, yhat, sensitive_features=sex)),
+        "equalized_odds_difference": float(equalized_odds_difference(y, yhat, sensitive_features=sex)),
         "selection_rate_diff": float(diffs["selection_rate"]),
         "f1_diff": float(diffs["f1"]),
     }
