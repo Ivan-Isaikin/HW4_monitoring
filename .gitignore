@@ -2,3 +2,5 @@ reports/*.html
 reports/drift_report.json
 catboost_info/
 __pycache__/
+catboost_info/
+__pycache__/
