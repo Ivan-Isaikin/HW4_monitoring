@@ -1,0 +1,87 @@
+groups:
+- name: creditg-monitoring
+  interval: 30s
+  rules:
+  # --- Качество: F1 упал ниже порога (5 минут устойчиво) ---
+  - alert: CreditGModelF1Low
+    expr: creditg_f1 < 0.55
+    for: 5m
+    labels:
+      severity: critical
+      team: ml
+    annotations:
+      summary: "Credit-g model: F1={{ $value | printf \"%.3f\" }} (< 0.55)"
+      description: >-
+        F1 на production-данных упал ниже 0.55 при baseline
+        {{ with query "creditg_baseline_f1" }}{{ . | first | value | printf "%.3f" }}{{ end }}.
+        Проверьте reports/drift_report.html, вероятно требуется переобучение.
+
+  # --- Качество: относительная деградация F1 vs baseline ---
+  - alert: CreditGModelF1Degraded
+    expr: (creditg_baseline_f1 - creditg_f1) / creditg_baseline_f1 > 0.10
+    for: 10m
+    labels:
+      severity: warning
+      team: ml
+    annotations:
+      summary: "Credit-g model: F1 деградировал на {{ $value | humanizePercentage }} относительно baseline"
+
+  # --- Дрифт данных ---
+  - alert: CreditGDataDrift
+    expr: creditg_drift_share > 0.10
+    for: 5m
+    labels:
+      severity: warning
+      team: ml
+    annotations:
+      summary: "Credit-g: дрифт в {{ $value | humanizePercentage }} признаков"
+      description: >-
+        Evidently обнаружил дрифт в признаках:
+        {{ with query "count by (column) (creditg_drift_detected == 1)" }}{{ range . }}{{ index .Labels "column" }}, {{ end }}{{ end }}.
+        Drift p-value age = {{ with query "creditg_drift_score{column=\"age\"}" }}{{ . | first | value | printf "%.2g" }}{{ end }}.
+
+  - alert: CreditGTargetDrift
+    expr: creditg_drift_detected{column="target"} == 1
+    for: 0m
+    labels:
+      severity: critical
+      team: ml
+    annotations:
+      summary: "Credit-g: drift целевого распределения (class imbalance shift)"
+      description: >-
+        Распределение target сместилось (bad_rate baseline 0.30 -> current
+        {{ with query "creditg_base_rate" }}{{ . | first | value }}{{ end }}).
+        Вероятна смена экономики класса заёмщиков — пересмотреть порог/переобучить.
+
+  # --- Fairness по sex ---
+  - alert: CreditGFairnessDemographicParity
+    expr: creditg_fairness_demographic_parity_ratio < 0.8
+    for: 10m
+    labels:
+      severity: warning
+      team: ethics
+    annotations:
+      summary: "Credit-g: demographic parity ratio={{ $value | printf \"%.3f\" }} (< 0.8, правило 4/5)"
+      description: >-
+        Selection rate female/male различается сильнее допустимого:
+        female={{ with query "creditg_fairness_selection_rate{group=\"female\"}" }}{{ . | first | value | printf "%.3f" }}{{ end }},
+        male={{ with query "creditg_fairness_selection_rate{group=\"male\"}" }}{{ . | first | value | printf "%.3f" }}{{ end }}.
+
+  - alert: CreditGEqualizedOdds
+    expr: creditg_fairness_equalized_odds_difference > 0.1
+    for: 10m
+    labels:
+      severity: warning
+      team: ethics
+    annotations:
+      summary: "Credit-g: equalized odds difference={{ $value | printf \"%.3f\" }} (> 0.1)"
+
+  # --- Живость экспортёра ---
+  - alert: CreditGExporterStale
+    expr: time() - creditg_metric_refresh_timestamp > 300
+    for: 2m
+    labels:
+      severity: warning
+      team: ml
+    annotations:
+      summary: "Credit-g exporter: метрики не обновляются > 5 минут"

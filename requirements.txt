@@ -1,0 +1,8 @@
+prometheus_client
+pyyaml
+scikit-learn
+catboost
+evidently==0.7.*
+fairlearn
+pandas
+pyarrow

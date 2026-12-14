@@ -1,0 +1,52 @@
+{
+  "features": [
+    "checking_status",
+    "duration",
+    "credit_history",
+    "purpose",
+    "credit_amount",
+    "savings_status",
+    "employment",
+    "installment_commitment",
+    "other_parties",
+    "residence_since",
+    "property_magnitude",
+    "age",
+    "other_payment_plans",
+    "housing",
+    "existing_credits",
+    "job",
+    "num_dependents",
+    "own_telephone",
+    "foreign_worker",
+    "sex",
+    "marital_status"
+  ],
+  "cat_features": [
+    "checking_status",
+    "credit_history",
+    "purpose",
+    "savings_status",
+    "employment",
+    "other_parties",
+    "property_magnitude",
+    "other_payment_plans",
+    "housing",
+    "job",
+    "own_telephone",
+    "foreign_worker",
+    "sex",
+    "marital_status"
+  ],
+  "metrics": {
+    "f1": 0.609271523178808,
+    "precision": 0.7540983606557377,
+    "recall": 0.5111111111111111,
+    "accuracy": 0.8033333333333333,
+    "roc_auc": 0.8039682539682539,
+    "n_train": 700,
+    "n_test": 300,
+    "base_rate_test": 0.3
+  },
+  "seed": 42
+}
