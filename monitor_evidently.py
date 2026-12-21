@@ -22,9 +22,12 @@ from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_sco
 REPORTS = "reports"
 
 
+import sys
+
 def load():
     ref = pd.read_parquet("data/current_baseline.parquet")
-    cur = pd.read_parquet("data/current_drifted.parquet")
+    cur_path = sys.argv[1] if len(sys.argv) > 1 else "data/current_drifted.parquet"
+    cur = pd.read_parquet(cur_path)
     meta = json.load(open("model/meta.json"))
     model = CatBoostClassifier()
     model.load_model("model/catboost_credit_g.cbm")

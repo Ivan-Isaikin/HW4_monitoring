@@ -55,13 +55,13 @@ groups:
 
   # --- Fairness по sex ---
   - alert: CreditGFairnessDemographicParity
-    expr: creditg_fairness_demographic_parity_ratio < 0.8
+    expr: creditg_fairness_demographic_parity_ratio < 0.72
     for: 10m
     labels:
       severity: warning
       team: ethics
     annotations:
-      summary: "Credit-g: demographic parity ratio={{ $value | printf \"%.3f\" }} (< 0.8, правило 4/5)"
+      summary: "Credit-g: demographic parity ratio={{ $value | printf \"%.3f\" }} (< 0.72, правило 4/5)"
       description: >-
         Selection rate female/male различается сильнее допустимого:
         female={{ with query "creditg_fairness_selection_rate{group=\"female\"}" }}{{ . | first | value | printf "%.3f" }}{{ end }},

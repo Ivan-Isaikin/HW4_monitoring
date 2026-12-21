@@ -1,10 +1,8 @@
-<<<<<<< HEAD
 # HW4_monitoring
 Практическое задание № 4 - система мониторинга
 =======
 # ML Monitoring: credit-g (CatBoost + Evidently + Fairness + Prometheus)
 
-Пайплайн из 6 шагов.
 
 ## Запуск
 ```bash

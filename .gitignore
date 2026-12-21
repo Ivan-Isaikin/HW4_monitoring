@@ -227,6 +227,17 @@ reports/*.html
 reports/drift_report.json
 catboost_info/
 __pycache__/
+*.pyc
 catboost_info/
-__pycache__/
+.vscode/
+
+
+# Бинарники Prometheus / Alertmanager
+*.exe
+prometheus-*.windows-amd64/
+alertmanager-*.windows-amd64/
+
+# Данные рантайма Prometheus / Alertmanager
+data_prometheus/
+data_alertmanager/
 >>>>>>> origin/ml-monitoring-system-27816
